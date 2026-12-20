@@ -1,12 +1,12 @@
 /* "use client";
 
-import { useArticleContext } from "@/hooks/useArticleContext";
+import { useEventContext } from "@/hooks/useEventContext";
 import Sidebar from "./Sidebar";
 import { Separator } from "@radix-ui/react-separator";
 import Link from "next/link";
 
 export default function LatestArticles() {
-  const { data } = useArticleContext();
+  const { data } = useEventContext();
 
   if (data.length > 0 && data[0].articles.length > 0) {
     const allArticles = data[0].articles.sort((a, b) => {

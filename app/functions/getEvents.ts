@@ -1,6 +1,6 @@
 import events from "@/json/events.json";
 
-export type ArticleType = {
+export type EventType = {
   id: number;
   author: string;
   job: string;
@@ -31,13 +31,5 @@ export type ArticleType = {
 };
 
 export async function getEvents() {
-  const res = await fetch(
-    "https://raw.githubusercontent.com/luis-pena/hprc-site/refs/heads/main/json/events.json"
-  );
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch event data");
-  }
-
-  return res.json();
+  return events;
 }

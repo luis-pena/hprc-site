@@ -1,5 +1,5 @@
 import Authors from "@/components/Authors/Authors";
-import LatestArticles from "@/components/LatestArticles/LatestArticles";
+import LatestEvents from "@/components/LatestEvents/LatestEvents";
 import NewsLoading from "@/components/NewsTicker/loading";
 import LatestPodcasts from "@/components/LatestPodcasts/LatestPodcasts";
 import LatestPodcastsLoading from "@/components/LatestPodcasts/loading";
@@ -31,21 +31,21 @@ export default function Home() {
         <NewsTicker />
       </Suspense>
 
-      <LatestArticles />
+      <LatestEvents />
 
-      <Subheading
+      {/* <Subheading
         className="text-subheading"
         url="/podcasts"
         linkText="All episodes"
       >
         Podcast
-      </Subheading>
+      </Subheading> */}
 
-      <Suspense fallback={<LatestPodcastsLoading />}>
+      {/* <Suspense fallback={<LatestPodcastsLoading />}>
         <LatestPodcasts />
-      </Suspense>
+      </Suspense> */}
 
-      <Subheading
+      {/* <Subheading
         className="text-subheading"
         url="/authors"
         linkText="All authors"
@@ -55,7 +55,7 @@ export default function Home() {
 
       <Suspense fallback={<AuthorsLoading />}>
         <Authors />
-      </Suspense>
+      </Suspense> */}
     </main>
   );
 }

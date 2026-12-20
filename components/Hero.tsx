@@ -1,9 +1,9 @@
 "use client";
 
-import { useArticleContext } from "@/hooks/useArticleContext";
+import { useEventContext } from "@/hooks/useEventContext";
 
 export default function Hero() {
-  const { data } = useArticleContext();
+  const { data } = useEventContext();
   //const firstArticle = data[0].articles[0];
 
   console.log(data);

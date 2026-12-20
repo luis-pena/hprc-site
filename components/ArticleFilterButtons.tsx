@@ -1,15 +1,15 @@
 "use client";
 
-import { useArticleContext } from "@/hooks/useArticleContext";
+import { useEventContext } from "@/hooks/useEventContext";
 import { Button } from "./ui/button";
 
 export default function ArticleFilterButtons() {
-  const { data } = useArticleContext();
+  const { data } = useEventContext();
 
   const labels = [
     "All",
     ...new Set(
-      data.flatMap((article) => article.articles.map((item) => item.label))
+      data.flatMap((article) => article.events.map((item) => item.label)),
     ),
   ];
 

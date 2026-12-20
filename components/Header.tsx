@@ -101,30 +101,7 @@ export default function Header() {
               {menuItem.label}
             </Link>
           ))}
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 15 15"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <line
-              x1="0"
-              y1="0"
-              x2="15"
-              y2="15"
-              stroke="black"
-              strokeWidth="1"
-            />
-            <line
-              x1="15"
-              y1="0"
-              x2="0"
-              y2="15"
-              stroke="black"
-              strokeWidth="1"
-            />
-          </svg>
+          •
           <SocialSharing
             links={[
               {

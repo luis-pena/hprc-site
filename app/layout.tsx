@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PodcastContextProvider from "@/context/PodcastContext";
-import ArticleContextProvider from "@/context/ArticleContext";
+import EventContextProvider from "@/context/EventContext";
 
 export const metadata: Metadata = {
   title: "Fyrre Magazine",
@@ -26,7 +26,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <ArticleContextProvider>
+        <EventContextProvider>
           <PodcastContextProvider>
             <Container>
               <Header />
@@ -34,7 +34,7 @@ export default function RootLayout({
               <Footer />
             </Container>
           </PodcastContextProvider>
-        </ArticleContextProvider>
+        </EventContextProvider>
       </body>
     </html>
   );

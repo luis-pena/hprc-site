@@ -1,14 +1,14 @@
-import { useArticleContext } from "@/hooks/useArticleContext";
+import { useEventContext } from "@/hooks/useEventContext";
 import { Separator } from "@radix-ui/react-separator";
 import Link from "next/link";
 
 export default function PopularArticles() {
-  const { data } = useArticleContext();
+  const { data } = useEventContext();
 
   const popularEvents = data.flatMap((author) =>
     author.events
       .filter((event) => event.popular === true)
-      .sort((a, b) => Number(a.popularity) - Number(b.popularity))
+      .sort((a, b) => Number(a.popularity) - Number(b.popularity)),
   );
 
   return (

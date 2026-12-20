@@ -1,12 +1,12 @@
 "use client";
 
-import { useArticleContext } from "@/hooks/useArticleContext";
+import { useEventContext } from "@/hooks/useEventContext";
 import Link from "next/link";
 import { Button } from "../ui/button";
 import { useState } from "react";
 
 export default function Articles() {
-  const { data } = useArticleContext();
+  const { data } = useEventContext();
   const [selectedLabel, setSelectedLabel] = useState("All");
 
   const labels: string[] = [
@@ -17,12 +17,12 @@ export default function Articles() {
   const filteredArticles = data.flatMap((event) =>
     event.events
       .filter((item) =>
-        selectedLabel === "All" ? true : selectedLabel === item.label
+        selectedLabel === "All" ? true : selectedLabel === item.label,
       )
       .map((item) => ({
         ...item,
         author: event.author,
-      }))
+      })),
   );
 
   return (

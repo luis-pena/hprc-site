@@ -131,10 +131,7 @@ export default function Footer() {
         </div>
         <div className="flex flex-wrap flex-col md:flex-row justify-between gap-6 py-3 lg:pt-[6rem] lg:pb-[4.0625rem] w-full">
           <p className="font-regular text-white">
-            Designed by{" "}
-            <Link href="https://templates.gola.io/templates">Pawel Gola</Link>.
-            Developed by Aman Singh Bhogal. All content belongs to their
-            respective copyright holders.
+            Check out our socials {"> > >"}{" "}
           </p>
           <FooterSocialLinks />
         </div>
