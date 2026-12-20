@@ -15,10 +15,10 @@ type AuthorData = {
     summary: string;
     body: string;
   };
-  articles: ArticleData[];
+  events: EventData[];
 };
 
-type ArticleData = {
+type EventData = {
   title: string;
   img: string;
   date: string;
@@ -37,7 +37,7 @@ export async function generateMetadata({
   const decodedAuthor = decodeURIComponent(params.author);
 
   const authorData = authors.find(
-    (author: AuthorData) => author.slug === decodedAuthor
+    (author: AuthorData) => author.slug === decodedAuthor,
   );
 
   if (!authorData) {
@@ -62,7 +62,7 @@ export default async function AuthorDetails({
     const decodedAuthor = decodeURIComponent(params.author);
 
     const authorData = authors.find(
-      (author: AuthorData) => author.slug === decodedAuthor
+      (author: AuthorData) => author.slug === decodedAuthor,
     );
 
     if (!authorData) {
@@ -113,7 +113,7 @@ export default async function AuthorDetails({
           <h2 className="text-blog-subheading mt-[9.5rem] pt-12 pb-12 md:pb-24">
             Articles by {authorData.author}
           </h2>
-          <AuthorArticles articles={authorData.articles} />
+          <AuthorArticles events={authorData.events} />
         </div>
       </main>
     );
@@ -123,33 +123,33 @@ export default async function AuthorDetails({
   }
 }
 
-function AuthorArticles({ articles }: { articles: ArticleData[] }) {
+function AuthorArticles({ events }: { events: EventData[] }) {
   return (
     <div className="grid md:grid-cols-2 border border-black border-collapse">
-      {articles.map((article, index) => (
+      {events.map((event, index) => (
         <article
           className="flex items-center gap-2 md:gap-12 p-8 border border-black"
           key={index}
         >
-          <Link href={`/events/${article.slug}`}>
+          <Link href={`/events/${event.slug}`}>
             <img
               className="h-[9.375rem] w-[9.375rem] hover:scale-105 transition"
-              src={article.img}
-              alt={article.title}
+              src={event.img}
+              alt={event.title}
             />
           </Link>
           <div>
             <p className="heading3-title pb-4">
-              <Link href={`/events/${article.slug}`}>{article.title}</Link>
+              <Link href={`/events/${event.slug}`}>{event.title}</Link>
             </p>
             <div className="flex gap-8">
               <span className="flex">
                 <p className="font-semibold pr-2">Date</p>
-                <time dateTime={article.date}>{article.date}</time>
+                <time dateTime={event.date}>{event.date}</time>
               </span>
               <span className="flex">
                 <p className="font-semibold pr-2">City</p>
-                <p className="">{article.label}</p>
+                <p className="">{event.label}</p>
               </span>
             </div>
           </div>

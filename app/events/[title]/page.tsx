@@ -1,4 +1,4 @@
-import { ArticleType, getEvents } from "@/app/functions/getEvents";
+import { EventType, getEvents } from "@/app/functions/getEvents";
 import PostNavigation from "@/components/PostNavigation";
 import SocialSharing from "@/components/SocialSharing";
 import Subheading from "@/components/Subheading";
@@ -9,11 +9,11 @@ export async function generateMetadata({
 }: {
   params: { title: string };
 }) {
-  const events: ArticleType[] = await getEvents();
+  const events: EventType[] = await getEvents();
   const { title } = await params;
 
   const eventData = events.find((event) =>
-    event.events.find((eventItem) => eventItem.slug === title)
+    event.events.find((eventItem) => eventItem.slug === title),
   );
 
   if (!eventData) {
@@ -21,7 +21,7 @@ export async function generateMetadata({
   }
 
   const matchingEvent = eventData.events.find(
-    (eventItem) => eventItem.slug === title
+    (eventItem) => eventItem.slug === title,
   );
 
   return {
@@ -35,10 +35,10 @@ export default async function ArticleDetails({
   params: { title: string };
 }) {
   try {
-    const events: ArticleType[] = await getEvents();
+    const events: EventType[] = await getEvents();
     const { title } = await params;
     const eventData = events.find((event) =>
-      event.events.find((eventItem) => eventItem.slug === title)
+      event.events.find((eventItem) => eventItem.slug === title),
     );
 
     if (!eventData) {
@@ -46,7 +46,7 @@ export default async function ArticleDetails({
     }
 
     const matchingEvent = eventData.events.find(
-      (eventItem) => eventItem.slug === title
+      (eventItem) => eventItem.slug === title,
     );
 
     const latestArticles = events
